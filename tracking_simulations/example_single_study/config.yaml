@@ -1,0 +1,125 @@
+reference_parameters:
+  reference_parameters_file_name:
+  operation_mode: z
+  particle: positron
+  particle_charge: 1.0
+  particle_mass: 510998.95
+  particle_classical_radius0: 2.817940324274211e-15
+  energy: 45599999997.13684
+  gamma_relativistic: 89236.9739646957
+  beta_relativistic: 0.9999999999372114
+  energy_loss_per_turn: 35322630.30410594
+  longitudinal_damping_time: 1290.95708911112
+  emittance_x: 1.2032101335952853e-09
+  emittance_y: 1.6221229364371333e-12
+  normalized_emittance_x: 0.00010737083136570051
+  normalized_emittance_y: 1.4475334223728736e-07
+  bunch_population: 201655465513.65262
+  energy_spread_SR: 0.00039547313524921295
+  energy_spread_BS: 0.001060660130409219
+  bunch_length_SR: 0.0061990762307215135
+  bunch_length_BS: 0.01662594097358944
+  energy_spread: 0.001060660130409219
+  bunch_length: 0.01662594097358944
+  momentum_compaction: 4.1525037019384967e-05
+  circumference: 90660.2563348476
+  qx_fractional: 0.1605422697229244
+  qy_fractional: 0.20000000021929054
+  qs: 0.03822397067365779
+  dqx: 11.997350453456837
+  dqy: 4.999154947772212
+  betastar_x: 0.09004228932268603
+  betastar_y: 0.0008021436679052483
+  beambeam_tuneshift_x: 0.001460062721180016
+  beambeam_tuneshift_y: 0.09001056094682058
+  crab_waist_sext_weight: null
+  acc_model_path: acc-models-fcc-ee-LCC_107.0
+  line_name: ../../xutil/line_fccee_p_ring_LCC_z_v1_noBB.json
+  strengths_file_name: fccee_z_strengths.py
+  aperture_dir: acc-models-fcc-ee-LCC_107.0/aperture
+  optics_type: LCC
+  crab_waist_sext_weight:
+context: cpu
+particle_path: particle_distribution
+study_parameters:
+  study_type: emit
+  study_name: emit_noBB_z
+  output_dir: . #/eos/user/s/skostogl/FCC_emit/emit_noBB_z/0000
+  number_of_turns: 50 #5000 #5000
+  start_element: rf400
+  freeze_longitudinal: false
+  delta_init: 0
+  distribution:
+    type: distribution_matched
+    number_of_particles: 2000
+  ini_cond_type: distribution_matched
+  inv1:
+  - 1
+  inv2:
+  - 1
+  ini_cond_nemittance_x: 6.390005443016249e-05
+  ini_cond_nemittance_y: 1.2228933063801692e-07
+  ini_cond_bunch_length: 0.016912872623830313
+  ini_cond_energy_spread: 0.0012975799141114702
+  ini_cond_energy_offset:
+  new_closed_orbit:
+  covariance_dispertion_free: false
+  number_of_particles: 2000 #2000
+match_tune_chroma:
+  enable: true
+  qx: 0.16
+  qy: 0.2
+  dqx: 12
+  dqy: 6
+SR:
+  enable: true
+  model: quantum
+  install_wigglers: true
+BHABHA:
+  skip_BHABHA: true
+  model: mean
+beam_beam_parameters:
+  collisions: false
+  num_IPs: 4
+  half_xing_angle: 0.015
+  beamstrahlung_on: true
+  num_slices: 251
+  binning_mode: unicharge
+  xing_plane: 0
+exciter:
+  enable: false
+  type: sine
+  frev: 3306.0
+  different_magnet_groups: 1
+  magnet_group_types:
+  - quad
+  magnet_element_list:
+  - - qd0al.0
+  frequency:
+  - - 0
+  amplitude:
+  - - 1e-06
+  phase:
+  - 0
+  mode_amp: aligned
+  mode_freq: aligned
+  mode_phase: aligned
+log_file: tree_maker.log
+ground_motion:
+  flag: true
+  type: uncorrelated
+  frequency: 0.1
+  amplitude: 1e-10
+  velocity: 1000
+  seed: 42
+  update_every_n_turns: 1
+  frev: 3306.82
+  element_types:
+  - Quadrupole
+  - Sextupole
+  - Bend
+  - RBend
+  - ThickSliceRBend
+  - ThinSliceRBendEntry
+  - ThinSliceRBendExit
+particle_file: particle_distribution

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Lattice/model files are intentionally not published in this repository.
+*.json
+
+# Generated simulation outputs
+*.log
+*.png
+*.csv
+*.pickle
+*.pkl
+*.h5
+*.hdf
+*.hdf5
+*.parquet
+test/

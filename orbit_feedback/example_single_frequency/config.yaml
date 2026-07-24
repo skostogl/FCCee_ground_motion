@@ -1,0 +1,48 @@
+collider: ../../acc-models-fcc-ee/lattices/z/fccee_z_merged_dipoles.json
+frev: 3306.82452 # Hz
+#######################################################################
+##### Feedback settings
+feedback:
+  OLBW: 7.23 # Hz, open loop bandwidth
+  BW: 0.8 # Hz, closed loop bandwidth
+  Gf: 2 # gain factor
+  time_to_compute_correction_ms: 20 # ms, time to compute corrector values needed for obit correction (SVD, invert etc)
+  n_singular: 800 #'all' # 'all' or number of singular values to be used for SVD
+##########################################################################
+##### Corrector settings
+correctors:
+  regulation_ms: 20 # ms, how often the correctors send the value to PC
+  ramp_corrector_current: True #False
+  ramp_rate_murad_s: 10 # murad/s
+  max_kick_murad: 1260 # murad
+#######################################################################
+##### Corrector settings
+orbit:
+  flag: "single" #'single' or 'average'
+  minimum_time_for_orbit_ms: 2 # minimum time orbit is published
+  averaging_ms: 2 # ms, time to average the orbit
+########################################################################
+##### V displacements
+displacements:
+  correlated_ground_motion:
+    flag: True # or False
+    frequency: 0.05 # Hz
+    max_amplitude: 1e-7 # m
+    velocity: 1000 # m/s # if velocity is set to 0, generates uncorrelated spatial displacements
+    periods_of_wave_to_track: 1
+  uncorrelated_ground_motion:
+    flag: False # True or False
+    time_interval: 1 #"all" #1 #"all" # all or up to a certain time interval
+    max_amplitude: 1e-9 # m
+    time_to_track: 20 # s
+  from_data:
+    flag: False
+    file: "Inputs_PSD_for_simulations.xlsx" # file with ground motion PSD
+    time_to_track: 30 # s
+  simple_sine_perturbation:
+    flag: False # True or False
+    frequencies: [0.5] # Hz
+    amplitude: 10e-6 # m
+    time_to_track: 5 # s
+########################################################################
+
